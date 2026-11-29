@@ -3,11 +3,11 @@ const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov
 function fmtDate(d) {
   if (d === "present") return "Present";
   const [y, m] = d.split("-");
-  return MONTHS[+m - 1] + " " + y;
+  return m ? MONTHS[+m - 1] + " " + y : y;
 }
 function toNum(d) { // fractional year, for scales
   if (d === "present") { const n = new Date(); return n.getFullYear() + n.getMonth() / 12; }
-  const [y, m] = d.split("-"); return +y + (+m - 1) / 12;
+  const [y, m = "12"] = d.split("-"); return +y + (+m - 1) / 12;
 }
 // Logo slot: an image when a path is set, otherwise a neutral placeholder tile.
 function logo(src, name, fallback) {
@@ -56,8 +56,8 @@ async function sendMessage(form, setStatus) {
 
 
 document.getElementById("name").innerHTML = ph(SITE.name);
-document.getElementById("role").innerHTML = ph(SITE.role) + ", " + ph(SITE.location);
-document.getElementById("lede").innerHTML = ph(SITE.headline);
+document.getElementById("role").innerHTML = [SITE.role, SITE.location].filter(Boolean).map(ph).join(", ");
+document.getElementById("lede").innerHTML = [].concat(SITE.headline).map(l => `<span class="line">${ph(l)}</span>`).join("");
 document.getElementById("summary").innerHTML = SITE.summary.map(p => `<p>${ph(p)}</p>`).join("");
 document.getElementById("links").innerHTML = SITE.links.map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
 
@@ -68,7 +68,13 @@ if (SITE.education) { const ed = SITE.education;
   <h2 class="edu-h">Education</h2>
   <div class="edu-head">${logo(ed.logo, ed.school, ed.school.split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join("").slice(0, 3))}<p class="edu-school">${ph(ed.school)}</p></div>
   <dl class="edu-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`; }
-const xs = [...SITE.experience].sort((a, b) => toNum(a.start) - toNum(b.start));
+// Newest first: ongoing roles on top, then by end date, ties broken by start date.
+const endKey = e => e.end === "present" ? Infinity : toNum(e.end);
+const xs = [...SITE.experience].sort((a, b) => (endKey(b) - endKey(a)) || (toNum(b.start) - toNum(a.start)));
+// A note is either a plain string or a client block: { client, start, end, items: [...] }.
+const note = n => typeof n === "string" ? `<li>${ph(n)}</li>` : `
+        <li class="client"><p class="client-h"><span class="client-name">${ph(n.client)}</span><span class="client-dates">${fmtDate(n.start)} – ${fmtDate(n.end)}</span></p>
+          <ul>${n.items.map(i => `<li>${ph(i)}</li>`).join("")}</ul></li>`;
 document.getElementById("tl").innerHTML = xs.map(e => `
   <li class="item${e.end === "present" ? " current" : ""}">
     ${logo(e.logo, e.org, "logo")}
@@ -77,7 +83,7 @@ document.getElementById("tl").innerHTML = xs.map(e => `
       <p class="kind">${esc(e.kind)}</p>
       <h3>${ph(e.title)}</h3>
       <p class="org">${ph(e.org)}</p>
-      <ul class="notes">${e.notes.map(n => `<li>${ph(n)}</li>`).join("")}</ul>
+      <ul class="notes">${e.notes.map(note).join("")}</ul>
     </div>
   </li>`).join("");
 
@@ -133,11 +139,12 @@ document.documentElement.dataset.anim = "type";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Split headlines into words for the staggered rise.
   const mode = document.documentElement.dataset.anim || "words";
-  document.querySelectorAll(".lede, .ptitle").forEach(el => {
+  document.querySelectorAll(".lede .line, .ptitle").forEach(el => {
     if (el.children.length) return;
     if (mode === "scramble") { el.dataset.text = el.textContent.trim(); return; }
-    if (mode === "type") { let n = 0; el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="wd">${[...w].map(ch => `<span class="c" style="--i:${n++}">${esc(ch)}</span>`).join("")}</span>`).join(" "); return; }
-    el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(" ");
+    if (mode === "type") { let n = el.classList.contains("line") ? el.parentElement.querySelectorAll(".c").length : 0; el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="wd">${[...w].map(ch => `<span class="c" style="--i:${n++}">${esc(ch)}</span>`).join("")}</span>`).join(" "); return; }
+    const w0 = el.classList.contains("line") ? el.parentElement.querySelectorAll(".w").length : 0;
+    el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${w0 + i}">${esc(w)}</span>`).join(" ");
   });
   if (mode === "scramble" && !reduce) {
     const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -145,7 +152,7 @@ document.documentElement.dataset.anim = "type";
       (function f(now) { const k = Math.min(1, (now - t0) / dur), reveal = Math.floor(k * t.length);
         el.textContent = [...t].map((ch, i) => i < reveal || ch === " " ? ch : glyphs[Math.random() * glyphs.length | 0]).join("");
         if (k < 1) requestAnimationFrame(f); })(t0); };
-    const run = () => document.querySelectorAll("section:not([hidden]) .lede, section:not([hidden]) .ptitle").forEach(el => scramble(el, 700));
+    const run = () => document.querySelectorAll("section:not([hidden]) .lede .line, section:not([hidden]) .ptitle").forEach(el => scramble(el, 700));
     addEventListener("hashchange", () => setTimeout(run, 0)); run();
     document.querySelectorAll("nav a").forEach(a => a.addEventListener("mouseenter", () => scramble(a, 350)));
   }

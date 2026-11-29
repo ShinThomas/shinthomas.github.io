@@ -5,7 +5,6 @@ img{max-width:100%}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-.ph{background:var(--ph-bg);border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 ul{margin:0}
 /* Layout: fixed left column for name and navigation (from Sidebar); the content column opens each page with one large, light headline and lots of air (from Statement). Light theme only. */
@@ -38,6 +37,11 @@ main{padding-block:clamp(48px,12vw,150px) 40px;max-width:46rem;min-width:0}
 .org,.prof{margin:0}
 .term{color:var(--soft)}.term::before{content:" · "}
 .notes,.about{padding-left:1em;margin-top:10px}
+.notes .client+.client{margin-top:8px}
+.client-h{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.client-name{color:var(--ink);font-weight:500}
+.client-dates{color:var(--soft);font:var(--labelfont);font-variant-numeric:tabular-nums}
+.client ul{padding-left:1em;margin-top:2px}
 .courses{display:grid}
 .code{grid-row:1/span 2;padding-top:3px}
 .cbody,.scores{grid-column:2}
@@ -131,7 +135,6 @@ nav a:not([aria-current="page"])::before{content:"→ ";visibility:hidden}
 a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1),color .2s}
 a:hover{background-size:100% 1px;color:var(--accent)}
 .foot a,#links a{color:var(--soft)}
-.ph{transition:background .2s}
 
 /* Nav: arrow slides in on hover; current page in accent */
 nav a{background:none;display:inline-flex;align-items:center;transition:color .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
@@ -149,7 +152,8 @@ section:not([hidden])>:nth-child(3){animation-delay:.2s}
 section:not([hidden])>:nth-child(n+4){animation-delay:.28s}
 .w{display:inline-block;animation:word .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*55ms)}
 .lede .w:last-child,.ptitle .w:last-child{color:var(--ink)}
-.lede::after{content:"";display:inline-block;width:.09em;height:.8em;margin-left:.08em;background:var(--accent);vertical-align:-.04em;animation:blink 1.1s steps(1) 1.2s infinite}
+.lede .line{display:block}
+.lede .line:last-child::after{content:"";display:inline-block;width:.09em;height:.8em;margin-left:.08em;background:var(--accent);vertical-align:-.04em;animation:blink 1.1s steps(1) 1.2s infinite}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes word{from{opacity:0;transform:translateY(.35em)}}
 @keyframes blink{50%{opacity:0}}
@@ -204,7 +208,7 @@ section:not([hidden])>:nth-child(n+4){animation-delay:.28s}
 .c{animation:appear .01s both;animation-delay:calc(var(--i)*42ms)}
 .wd{white-space:nowrap}
 @keyframes appear{from{opacity:0}}
-.lede::after{animation-delay:1.4s}
+.lede .line:last-child::after{animation-delay:1.4s}
 
 ::selection{background:var(--accent);color:var(--on-accent)}
 .actions button{color:var(--bg)}

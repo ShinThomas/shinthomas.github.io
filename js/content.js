@@ -1,28 +1,51 @@
 /* ===== Site content: edit this block to update every page =====
    Anything in [brackets] is placeholder text to replace. */
 const SITE = {
-  name: "Thomas [Last Name]",
+  name: "Thomas Shin",
   first: "Thomas",
-  role: "[Statistics & data science student]",
-  location: "[City, State]",
-  headline: "I like data that starts out messy.",
+  role: "DS + Stats @ BU",
+  location: "", // optional; shown after the role when set
+  headline: ["hi.", "i'm thomas."], // one entry per line
   summary: [
-    "Most of the work I enjoy happens before the chart: finding out where a number came from, what got dropped on the way, and whether the question being asked can actually be answered by the data on hand.",
-    "I work mostly in [Python, SQL and R]. I like small, well-labeled tables, analyses someone else can rerun, and plots that make one point clearly. [Replace with a sentence about what you are looking for next.]"
+    "I'm a data scientist who likes owning a problem from start to finish: pulling messy data together, building models that hold up outside a notebook, and getting the results in front of the people who will act on them. The work I care about most is careful, easy to rerun, and changes a real decision."
   ],
   interests: ["[Data cleaning]", "[Experiment design]", "[Sports analytics]", "[Visualization]"],
   education: { school: "Boston University", logo: "assets/logos/bu.jpg",
     major: "Data Science", minor: "Statistics", years: "2023 – 2027",
     activities: ["President of BU Data Science Association", "Head of CDS Community Ambassadors",
       "Bioinformatics Software Developer @ Przytycki Lab", "Course Assistant for DS120"] },
-  // Work and other experience. Earliest first. Dates are YYYY-MM; end can be "present".
+  // Work and other experience. Any order; shown ongoing first, then by end date, then start date. Dates are YYYY-MM or just YYYY; end can be "present".
   experience: [
-    { start: "2023-06", end: "2023-08", kind: "Work", title: "[Data Analyst Intern]", org: "[Company]",
-      notes: ["[Built a weekly SQL report that replaced a manual spreadsheet]", "[Tools used]"] },
-    { start: "2024-01", end: "2024-12", kind: "Research", title: "[Undergraduate Research Assistant]", org: "[Lab / Professor]",
-      notes: ["[Cleaned and merged survey data across three waves]", "[What you found or produced]"] },
-    { start: "2025-06", end: "2025-08", kind: "Work", title: "[Analytics Intern]", org: "[Company]",
-      notes: ["[Project you owned and its result]", "[Team you worked with]"] }
+    { start: "2026-09", end: "present", kind: "Research", title: "Bioinformatics Software Developer", org: "Przytycki Lab", logo: "assets/logos/bucds_logo.jpeg",
+      notes: ["Developing Lverage, a Python pipeline that predicts transcription factor binding motifs across species",
+        "Finds orthologs with BLAST, matches DNA-binding domains with Pfam/HMMER, and infers motifs from JASPAR"] },
+    // A note can also be a client/project with its own dates and sub-bullets.
+    { start: "2026-01", end: "present", kind: "Work", title: "Data Scientist", org: "BU Spark!", logo: "assets/logos/bu_spark_logo.jpeg",
+      notes: [
+        { client: "EquiTable Food Systems", start: "2026-09", end: "present",
+          items: ["Building interactive, map-based analytics for affordability and accessibility scores in Greater Boston"] },
+        { client: "Boston Cyclists Union", start: "2026-01", end: "2026-05",
+          items: ["Engineered an automated Python and SQL ETL pipeline, plus an interactive safety layer and infrastructure visualization"] }
+      ] },
+    { start: "2026-08", end: "present", kind: "Work", title: "Head of CDS Community Ambassadors", org: "Faculty of Computing & Data Sciences @ BU", logo: "assets/logos/bucds_logo.jpeg",
+      notes: ["Manage and oversee the CDS Community Ambassadors team",
+        "Coordinate schedules, training, onboarding, and staffing operations"] },
+    { start: "2026-09", end: "present", kind: "Work", title: "Course Assistant", org: "Faculty of Computing & Data Sciences @ BU", logo: "assets/logos/bucds_logo.jpeg",
+      notes: ["Supporting students in DS120 Foundations of Data Science I",
+        "Covering foundational calculus, probability, linear algebra, and statistics"] },
+    { start: "2024-09", end: "present", kind: "Leadership", title: "President", org: "BU Data Science Association", logo: "assets/logos/bu-dsa.png",
+      notes: ["Founded and lead BU's largest data science student organization",
+        "Oversee technical workshops, event planning, and administrative operations",
+        "Lead several programs and projects in parallel"] },
+    { start: "2020-12", end: "2023-12", kind: "Internship", title: "Full Stack Engineer", org: "STEM·E", logo: "assets/logos/steme_logo.jpeg",
+      notes: ["Developed the frontend UI and backend database for a mobile app",
+        "Ran website, social media, and video platform analytics"] },
+    { start: "2021-10", end: "2023-07", kind: "Internship", title: "Computational Biology Research Intern", org: "Earle A. Chiles Research Institute | Providence Medical Center", logo: "assets/logos/earle_a_chiles_research_institute_logo.jpeg",
+      notes: ["Worked in a computational immuno-oncology lab studying the KRAS oncogene in colorectal cancer",
+        "Identified gene expression patterns that depend on mutant vs. wild-type KRAS genotype"] },
+    { start: "2026-05", end: "2026-08", kind: "Work", title: "R&D Data Science Intern", org: "Pfizer", logo: "assets/logos/pfizer_logo.jpeg",
+      notes: ["Built analysis pipelines and statistical models for Pfizer's Acute Respiratory Illness Surveillance Study (AcRIS)",
+        "Used physiologically derived acoustic biomarkers from longitudinal mobile speech data"] }
   ],
   // Sample entries. Ratings are 1 to 5.
   courses: [
