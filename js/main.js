@@ -14,11 +14,15 @@ function logo(src, name, fallback) {
   if (src) return `<img class="logo" src="${esc(src)}" alt="${esc(name)} logo">`;
   return `<span class="logo logo-ph" aria-hidden="true">${esc(fallback)}</span>`;
 }
+// External link that opens in a new tab. Screen readers hear "(opens in new tab)"; the arrow is visual only.
+function extLink(href, label, arrow) {
+  return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}${arrow ? '<span aria-hidden="true"> ↗</span>' : ""}<span class="sr"> (opens in new tab)</span></a>`;
+}
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 // Wrap [placeholder] text so it can be styled.
 function ph(s) { return esc(s).replace(/\[([^\]]+)\]/g, '<span class="ph">$1</span>'); }
 
-// Hash routing between the four pages.
+// Hash routing between the pages.
 function initRouter(pages, onChange) {
   function show() {
     const id = location.hash.slice(1);
@@ -59,7 +63,7 @@ document.getElementById("name").innerHTML = ph(SITE.name);
 document.getElementById("role").innerHTML = [SITE.role, SITE.location].filter(Boolean).map(ph).join(", ");
 document.getElementById("lede").innerHTML = [].concat(SITE.headline).map(l => `<span class="line">${ph(l)}</span>`).join("");
 document.getElementById("summary").innerHTML = SITE.summary.map(p => `<p>${ph(p)}</p>`).join("");
-document.getElementById("links").innerHTML = SITE.links.map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
+document.getElementById("links").innerHTML = SITE.links.map(l => extLink(l.href, l.label)).join("");
 
 if (SITE.education) { const ed = SITE.education;
   const rows = [["Major", ed.major], ["Minor", ed.minor], ["Year", ed.years]].filter(r => r[1]).map(([k, v]) => [k, ph(v)]);

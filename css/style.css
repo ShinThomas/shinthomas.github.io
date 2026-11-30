@@ -227,4 +227,5 @@ section:not([hidden])>:nth-child(n+4){animation-delay:.28s}
 #cursor.down{width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--accent);box-shadow:0 0 22px 8px rgba(37,97,212,.5)}
 .course:hover .track span,.course.hl .track span{box-shadow:0 0 10px rgba(37,97,212,.45)}
 .pt:hover circle,.pt:focus circle,.pt.hl circle{filter:drop-shadow(0 0 6px rgba(37,97,212,.55))}
-
+/* Visually hidden, still read by screen readers */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
