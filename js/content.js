@@ -43,9 +43,19 @@ const SITE = {
     { start: "2021-10", end: "2023-07", kind: "Internship", title: "Computational Biology Research Intern", org: "Earle A. Chiles Research Institute | Providence Medical Center", logo: "assets/logos/earle_a_chiles_research_institute_logo.jpeg",
       notes: ["Worked in a computational immuno-oncology lab studying the KRAS oncogene in colorectal cancer",
         "Identified gene expression patterns that depend on mutant vs. wild-type KRAS genotype"] },
+    { start: "2026-01", end: "2026-05", kind: "Research", title: "LLM (Security & Privacy) Researcher", org: "Systems for Privacy and Compliance Engineering (SPACE) Lab", logo: "assets/logos/space_lab_logo.png",
+      notes: ["Studying whether an LLM can retrofit privacy protections into existing code, using HealthLog, a small Rust/Rocket health-note app",
+        "Testing whether an LLM can turn an ownership rule (only a note's creator can read it) into working code, and how much guidance it needs"] },
     { start: "2026-05", end: "2026-08", kind: "Work", title: "R&D Data Science Intern", org: "Pfizer", logo: "assets/logos/pfizer_logo.jpeg",
       notes: ["Built analysis pipelines and statistical models for Pfizer's Acute Respiratory Illness Surveillance Study (AcRIS)",
         "Used physiologically derived acoustic biomarkers from longitudinal mobile speech data"] }
+  ],
+  // Projects. Any order; shown newest year first. description is one sentence; tech shows on one dot-separated line.
+  // links is optional; a link without an href, or with href "#" (placeholder), is not shown. Use "Ongoing" as a year to pin to the top.
+  projects: [
+    { year: "2026", title: "Lverage",
+      description: "Genomics pipeline predicting transcription factor DNA-binding motifs by comparing candidate proteins and their DNA-binding domains with reference proteins linked to known motifs",
+      tech: ["Python", "Biopython", "BLASTP", "Pfam", "JASPAR"], links: [{ label: "GitHub", href: "https://github.com/BradhamLab/Lverage" }] }
   ],
   // Courses. Any order; shown newest term first. Term is "Spring|Summer|Fall YYYY".
   // category shows under the code; covered is a short list shown on one line. Ratings are 1 to 5; leave them out for courses not taken yet.

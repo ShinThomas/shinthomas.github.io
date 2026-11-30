@@ -91,6 +91,28 @@ document.getElementById("tl").innerHTML = xs.map(e => `
     </div>
   </li>`).join("");
 
+// Projects: newest year first; a non-numeric year (e.g. "Ongoing") sorts to the top. Tolerates sloppy data
+// (tech/links not arrays, missing fields) so one bad entry can't stop the rest of the site from rendering.
+if (document.getElementById("projects") && Array.isArray(SITE.projects)) {
+  const yk = p => { const n = parseInt(p.year, 10); return Number.isFinite(n) ? n : Infinity; };
+  const txt = v => v == null ? "" : ph(v);
+  document.getElementById("projects").innerHTML = SITE.projects.filter(Boolean).slice().sort((a, b) => (yk(b) - yk(a)) || 0).map(p => {
+    const tech = Array.isArray(p.tech) ? p.tech.filter(t => t != null) : [];
+    // Links whose href is missing or just "#" (placeholders) are not shown.
+    const links = (Array.isArray(p.links) ? p.links : []).filter(l => l && l.href && l.href !== "#").map(l => extLink(l.href, l.label || l.href, true)).join("");
+    return `
+  <article class="proj">
+    <p class="code"><span class="cc">${txt(p.year)}</span></p>
+    <div class="cbody">
+      <h3>${txt(p.title)}</h3>
+      ${p.description ? `<p class="pdesc">${ph(p.description)}</p>` : ""}
+      ${tech.length ? `<p class="ptech">${tech.map(ph).join(" · ")}</p>` : ""}
+      ${links ? `<p class="plinks">${links}</p>` : ""}
+    </div>
+  </article>`;
+  }).join("");
+}
+
 const MAX = 5; // ratings run 1 to MAX
 // A course without all three ratings (e.g. next semester's) gets a card but no chart point.
 const rated = c => [c.enjoyment, c.difficulty, c.learning].every(Number.isFinite);
@@ -269,4 +291,4 @@ document.documentElement.dataset.anim = "type";
   (function loop() { x += (tx - x) * .22; y += (ty - y) * .22; c.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); })();
 })();
 
-initRouter(["home", "experience", "courses", "contact"]);
+initRouter(["home", "experience", "projects", "courses", "contact"]);

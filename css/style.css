@@ -27,13 +27,13 @@ main{padding-block:clamp(48px,12vw,150px) 40px;max-width:46rem;min-width:0}
 .summary p{margin:0 0 1em}
 .pnote{margin:0 0 clamp(40px,6vw,72px);color:var(--soft);font:var(--labelfont)}
 .tl{list-style:none;padding:0;margin:0}
-.item,.course{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 28px;padding:28px 0;border-top:1px solid var(--rule)}
-.item:last-child,.course:last-child{border-bottom:1px solid var(--rule)}
+.item,.course,.proj{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 28px;padding:28px 0;border-top:1px solid var(--rule)}
+.item:last-child,.course:last-child,.proj:last-child{border-bottom:1px solid var(--rule)}
 .dates,.code{margin:0;color:var(--soft);font:var(--labelfont);font-variant-numeric:tabular-nums}
 .dates span{display:block}.dates .dash{display:none}
 .current .to{color:var(--accent)}
 .kind{margin:0 0 2px;color:var(--soft);font:var(--labelfont)}
-.item h3,.course h3{margin:0;font:500 18px/1.35 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.item h3,.course h3,.proj h3{margin:0;font:500 18px/1.35 var(--sans);color:var(--ink);letter-spacing:-.01em}
 .org,.prof{margin:0}
 .term{color:var(--soft)}.term::before{content:" · "}
 .notes{padding-left:1em;margin-top:10px}
@@ -72,7 +72,7 @@ main{padding-block:clamp(48px,12vw,150px) 40px;max-width:46rem;min-width:0}
  .top{position:static;height:auto;padding-block:28px 0}.role{margin-bottom:18px}
  nav{display:flex;flex-wrap:wrap;gap:6px 18px}
  main{padding-block:48px 24px}.foot{grid-column:1}
- .item,.course{grid-template-columns:minmax(0,1fr)}.cbody,.scores,.covered{grid-column:1}.code{grid-row:auto}
+ .item,.course,.proj{grid-template-columns:minmax(0,1fr)}.cbody,.scores,.covered{grid-column:1}.code{grid-row:auto}
  .dates span{display:inline}.dates .dash{display:inline}
  .scores{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 }
@@ -165,11 +165,11 @@ section:not([hidden])>:nth-child(n+4){animation-delay:.28s}
 @keyframes blink{50%{opacity:0}}
 
 /* Experience rows and course rows: accent edge grows on hover */
-.item,.course{position:relative}
-.item::before,.course::before{content:"";position:absolute;left:-18px;top:28px;bottom:28px;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.item:hover::before,.course:hover::before,.course.hl::before{transform:scaleY(1)}
+.item,.course,.proj{position:relative}
+.item::before,.course::before,.proj::before{content:"";position:absolute;left:-18px;top:28px;bottom:28px;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.item:hover::before,.course:hover::before,.proj:hover::before,.course.hl::before{transform:scaleY(1)}
 .course.hl{background:none}
-.item:hover h3,.course:hover h3,.course.hl h3{color:var(--accent);transition:color .2s}
+.item:hover h3,.course:hover h3,.proj:hover h3,.course.hl h3{color:var(--accent);transition:color .2s}
 .edu .item::before{display:none}
 
 /* Rating bars grow in, turn accent on hover */
@@ -227,5 +227,11 @@ section:not([hidden])>:nth-child(n+4){animation-delay:.28s}
 #cursor.down{width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--accent);box-shadow:0 0 22px 8px rgba(37,97,212,.5)}
 .course:hover .track span,.course.hl .track span{box-shadow:0 0 10px rgba(37,97,212,.45)}
 .pt:hover circle,.pt:focus circle,.pt.hl circle{filter:drop-shadow(0 0 6px rgba(37,97,212,.55))}
+
+/* Projects */
+.proj .code{grid-row:1}
+.pdesc{margin:6px 0 0}
+.ptech{margin:8px 0 0;color:var(--soft);font:var(--labelfont)}
+.plinks{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font:var(--labelfont)}
 /* Visually hidden, still read by screen readers */
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
