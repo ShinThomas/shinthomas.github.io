@@ -36,7 +36,7 @@ main{padding-block:clamp(48px,12vw,150px) 40px;max-width:46rem;min-width:0}
 .item h3,.course h3{margin:0;font:500 18px/1.35 var(--sans);color:var(--ink);letter-spacing:-.01em}
 .org,.prof{margin:0}
 .term{color:var(--soft)}.term::before{content:" · "}
-.notes,.about{padding-left:1em;margin-top:10px}
+.notes{padding-left:1em;margin-top:10px}
 .notes .client+.client{margin-top:8px}
 .client-h{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
 .client-name{color:var(--ink);font-weight:500}
@@ -44,7 +44,11 @@ main{padding-block:clamp(48px,12vw,150px) 40px;max-width:46rem;min-width:0}
 .client ul{padding-left:1em;margin-top:2px}
 .courses{display:grid}
 .code{grid-row:1/span 2;padding-top:3px}
-.cbody,.scores{grid-column:2}
+.cbody,.scores,.covered{grid-column:2}
+.cc{font-weight:600;color:var(--accent)}
+.cat{display:block;margin-top:2px;color:var(--soft)}
+.covered{margin:16px 0 0;font-size:14px;line-height:1.6}
+.covered-k{color:var(--soft);font:var(--labelfont);margin-right:4px}
 .scores{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:16px 28px;margin:18px 0 0}
 .score dt{color:var(--soft);font:var(--labelfont)}
 .score dd{margin:6px 0 0;display:flex;align-items:center;gap:10px}
@@ -68,7 +72,7 @@ main{padding-block:clamp(48px,12vw,150px) 40px;max-width:46rem;min-width:0}
  .top{position:static;height:auto;padding-block:28px 0}.role{margin-bottom:18px}
  nav{display:flex;flex-wrap:wrap;gap:6px 18px}
  main{padding-block:48px 24px}.foot{grid-column:1}
- .item,.course{grid-template-columns:minmax(0,1fr)}.cbody,.scores{grid-column:1}.code{grid-row:auto}
+ .item,.course{grid-template-columns:minmax(0,1fr)}.cbody,.scores,.covered{grid-column:1}.code{grid-row:auto}
  .dates span{display:inline}.dates .dash{display:inline}
  .scores{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 }
@@ -84,14 +88,16 @@ nav a:not([aria-current="page"])::before{content:"→ ";visibility:hidden}
 /* Course Reviews: Difficulty × Enjoyment scatter on a faint grid, and small 1–5 bar charts per course. Black and grey only. */
 .fig{margin:0 0 56px;max-width:34rem}
 .fig svg{display:block;width:100%;height:auto;overflow:visible}
-.fig figcaption{font:400 12px/1.5 var(--mono);color:var(--soft);margin-top:10px}
-.g-minor{stroke:var(--rule)}
+.g-grid{stroke:var(--rule)}
 .g-axis{stroke:var(--ink)}
 .fig text{fill:var(--soft);font:400 11px var(--mono)}
 .pt{cursor:pointer}
-.pt circle{fill:var(--ink);fill-opacity:.06;stroke:var(--ink);stroke-width:1}
-.pt text{fill:var(--ink)}
-.pt:hover circle,.pt:focus circle,.pt.hl circle{fill-opacity:.85}
+.pt circle,.lg circle{fill:var(--yc,var(--ink));fill-opacity:.2;stroke:var(--yc,var(--ink));stroke-opacity:.8;stroke-width:1}
+.yr-0{--yc:#d64545}.yr-1{--yc:#e8833a}.yr-2{--yc:#8b5cf6}.yr-3{--yc:#2f9e5b}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font:var(--labelfont);color:var(--soft)}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg svg{display:block;width:12px;height:12px;overflow:visible}
+.pt text{font-size:8px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
 .pt:focus{outline:none}
 .course{transition:background .15s}
 .course.hl{background:linear-gradient(90deg,transparent,var(--rule) 30%,transparent)}
@@ -173,9 +179,10 @@ section:not([hidden])>:nth-child(n+4){animation-delay:.28s}
 
 /* Scatter: points pop in; hover fills accent */
 .pt circle{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.3s + var(--p,0)*70ms);transition:fill .2s,stroke .2s}
-.pt:hover circle,.pt:focus circle,.pt.hl circle{fill:var(--accent);fill-opacity:.9;stroke:var(--accent)}
-.pt:hover text,.pt.hl text{fill:var(--accent)}
+.pt:hover circle,.pt:focus circle,.pt.hl circle{fill:var(--accent);fill-opacity:.9;stroke:var(--accent);stroke-opacity:1}
+.pt:hover text,.pt:focus text,.pt.hl text{fill:var(--accent)}
 @keyframes pop{from{transform:scale(0)}}
+.pt circle.popped{animation:none}
 
 /* Form: focus line sweeps in accent; Send button press + ripple */
 .field{position:relative}
@@ -219,5 +226,5 @@ section:not([hidden])>:nth-child(n+4){animation-delay:.28s}
 #cursor.big{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(37,97,212,.12);box-shadow:0 0 28px 8px rgba(37,97,212,.22)}
 #cursor.down{width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--accent);box-shadow:0 0 22px 8px rgba(37,97,212,.5)}
 .course:hover .track span,.course.hl .track span{box-shadow:0 0 10px rgba(37,97,212,.45)}
-.pt:hover circle,.pt.hl circle{filter:drop-shadow(0 0 6px rgba(37,97,212,.55))}
+.pt:hover circle,.pt:focus circle,.pt.hl circle{filter:drop-shadow(0 0 6px rgba(37,97,212,.55))}
 

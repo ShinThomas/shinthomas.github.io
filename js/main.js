@@ -48,7 +48,7 @@ async function sendMessage(form, setStatus) {
   try {
     const res = await fetch(SITE.form.endpoint, { method: "POST", body: data });
     const json = await res.json();
-    if (json.success) { setStatus("ok", "Sent. Thanks, I'll reply by email."); form.reset(); return true; }
+    if (json.success) { setStatus("ok", "Thanks! I'll do my best to respond soon :)"); form.reset(); return true; }
     setStatus("error", json.message || "The message didn't go through. Try again in a minute.");
   } catch (e) { setStatus("error", "Couldn't reach the mail service. Check your connection and try again."); }
   return false;
@@ -87,49 +87,134 @@ document.getElementById("tl").innerHTML = xs.map(e => `
     </div>
   </li>`).join("");
 
-const dots = v => [1,2,3,4,5].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("");
+const MAX = 5; // ratings run 1 to MAX
+// A course without all three ratings (e.g. next semester's) gets a card but no chart point.
+const rated = c => [c.enjoyment, c.difficulty, c.learning].every(Number.isFinite);
+const dots = v => Array.from({ length: MAX }, (_, k) => k + 1).map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("");
+// Newest term first; courses from the same term keep their order in content.js.
+// Sorted in place so the cards and the scatter plot share the same indexes.
+const SEASONS = ["winter", "spring", "summer", "fall"];
+const termKey = t => { const [s, y] = String(t).toLowerCase().split(/\s+/); return +y * 10 + SEASONS.indexOf(s) || 0; };
+SITE.courses.sort((a, b) => termKey(b.term) - termKey(a.term));
 document.getElementById("courses").innerHTML = SITE.courses.map(c => `
   <article class="course">
-    <p class="code">${esc(c.code)}</p>
+    <p class="code"><span class="cc">${esc(c.code)}</span>${c.category ? `<span class="cat">${ph(c.category)}</span>` : ""}</p>
     <div class="cbody">
       <h3>${ph(c.name)}</h3>
       <p class="prof">${ph(c.prof)}<span class="term">${ph(c.term)}</span></p>
-      <ul class="about">${c.content.map(x => `<li>${ph(x)}</li>`).join("")}</ul>
     </div>
-    <dl class="scores">${["Enjoyment", "Difficulty", "Learning"].map(k => { const v = c[k.toLowerCase()]; return `
-      <div class="score"><dt>${k}</dt><dd aria-label="${v} out of 5"><span class="num">${v}</span><span class="of">/5</span><span class="dots" aria-hidden="true">${dots(v)}</span><span class="track" aria-hidden="true"><span style="width:${v * 20}%"></span></span></dd></div>`; }).join("")}</dl>
+    <dl class="scores">${["Enjoyment", "Difficulty", "Learning"].map(k => { const v = Number.isFinite(c[k.toLowerCase()]) ? c[k.toLowerCase()] : 0; return `
+      <div class="score"><dt>${k}</dt><dd aria-label="${v ? v + " out of " + MAX : "Not rated yet"}"><span class="num">${v || ""}</span><span class="of">/${MAX}</span><span class="dots" aria-hidden="true">${dots(v)}</span><span class="track" aria-hidden="true"><span style="width:${v / MAX * 100}%"></span></span></dd></div>`; }).join("")}</dl>
+    ${c.covered && c.covered.length ? `<p class="covered"><span class="covered-k">Covered material:</span> ${c.covered.map(ph).join(", ")}</p>` : ""}
   </article>`).join("");
 
 const st = document.getElementById("status");
 document.getElementById("form").addEventListener("submit", e => { e.preventDefault(); sendMessage(e.target, (s, m) => { st.dataset.s = s; st.textContent = m; }); });
-// Scatter of courses: Difficulty (x) vs Enjoyment (y), circle area ~ Learning.
+// Scatter of courses: Difficulty (x) vs Enjoyment (y). Every circle is the same size.
 (function () {
   const list = document.getElementById("courses");
   [...list.children].forEach((el, i) => el.dataset.i = i);
   const W = 440, H = 320, m = { l: 40, r: 12, t: 22, b: 40 };
-  const x = v => m.l + (v - 0.5) / 5 * (W - m.l - m.r), y = v => H - m.b - (v - 0.5) / 5 * (H - m.t - m.b);
+  const x = v => m.l + (v - 0.5) / MAX * (W - m.l - m.r), y = v => H - m.b - (v - 0.5) / MAX * (H - m.t - m.b), top = MAX + 0.5;
   let s = "";
-  for (let v = 0.5; v <= 5.5; v += 0.25) { s += `<line class="g-minor" x1="${x(v)}" x2="${x(v)}" y1="${y(5.5)}" y2="${y(0.5)}" stroke-opacity="${(v % 1 === 0) ? 1 : .45}"/><line class="g-minor" y1="${y(v)}" y2="${y(v)}" x1="${x(0.5)}" x2="${x(5.5)}" stroke-opacity="${(v % 1 === 0) ? 1 : .45}"/>`; }
-  for (let i = 1; i <= 5; i++) s += `<text x="${x(i)}" y="${H - m.b + 16}" text-anchor="middle">${i}</text><text x="${m.l - 12}" y="${y(i) + 4}" text-anchor="end">${i}</text>`;
-  s += `<line class="g-axis" x1="${x(0.5)}" x2="${x(5.5)}" y1="${y(0.5)}" y2="${y(0.5)}"/><line class="g-axis" x1="${x(0.5)}" x2="${x(0.5)}" y1="${y(0.5)}" y2="${y(5.5)}"/>`;
-  s += `<text x="${x(5.5)}" y="${H - 6}" text-anchor="end">Difficulty →</text><text transform="translate(10 ${y(5.5)}) rotate(-90)" text-anchor="end">Enjoyment →</text>`;
+  for (let v = 1; v <= MAX; v++) s += `<line class="g-grid" x1="${x(v)}" x2="${x(v)}" y1="${y(top)}" y2="${y(0.5)}"/><line class="g-grid" y1="${y(v)}" y2="${y(v)}" x1="${x(0.5)}" x2="${x(top)}"/>`;
+  for (let i = 1; i <= MAX; i++) s += `<text x="${x(i)}" y="${H - m.b + 16}" text-anchor="middle">${i}</text><text x="${m.l - 12}" y="${y(i) + 4}" text-anchor="end">${i}</text>`;
+  s += `<line class="g-axis" x1="${x(0.5)}" x2="${x(top)}" y1="${y(0.5)}" y2="${y(0.5)}"/><line class="g-axis" x1="${x(0.5)}" x2="${x(0.5)}" y1="${y(0.5)}" y2="${y(top)}"/>`;
+  s += `<text x="${x(top)}" y="${H - 6}" text-anchor="end">Difficulty →</text><text transform="translate(10 ${y(top)}) rotate(-90)" text-anchor="end">Enjoyment →</text>`;
+  // Fan out courses sharing a (difficulty, enjoyment) spot into a deterministic cluster centred on the spot.
+  const LABEL_FS = 8, labelOf = c => String(c.code).replace(/\s+/g, ""); // chart labels: "DS110"; LABEL_FS must match the .pt text font-size in style.css
+  const layoutClusters = (courses, x, y) => {
+    const groups = {}, out = [];
+    courses.forEach((c, i) => rated(c) && (groups[c.difficulty + "," + c.enjoyment] = groups[c.difficulty + "," + c.enjoyment] || []).push(i));
+    const limit = Math.min(x(2) - x(1), y(1) - y(2)) / 2 - 3, R0 = 9.5; // one radius for every circle
+    Object.values(groups).forEach(idx => {
+      const n = idx.length, c0 = courses[idx[0]], X = x(c0.difficulty), Y = y(c0.enjoyment);
+      if (n === 1) { out[idx[0]] = { cx: X, cy: Y, r: R0, n, lx: X, ly: Y - R0 - 4, anchor: "middle" }; return; }
+      // Venn-style: same-size circles, each nudged from the spot in its own direction by 85% of the radius,
+      // so every circle still covers the spot. Four circles sit in the corners (top-left, top-right, ...).
+      const sc = Math.min(1, limit / (1.85 * R0)), r = sc * R0, d = 0.85 * r;
+      const a0 = n === 2 ? Math.PI : n === 4 ? -3 * Math.PI / 4 : -Math.PI / 2;
+      const pts = idx.map((i, k) => { const a = a0 + 2 * Math.PI * k / n; return { cx: X + d * Math.cos(a), cy: Y + d * Math.sin(a), a }; });
+      // Labels: above each circle when none of them collide with each other or with the cluster's circles;
+      // otherwise each label goes in the corner/direction its circle sits in, just outside the circle.
+      const w = i => labelOf(courses[i]).length * LABEL_FS * 0.6;
+      const above = idx.map((i, k) => ({ x0: pts[k].cx - w(i) / 2, x1: pts[k].cx + w(i) / 2, y0: pts[k].cy - r - 4 - LABEL_FS, y1: pts[k].cy - r - 4 }));
+      const hitsBox = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+      const hitsCircle = (b, p) => Math.hypot(p.cx - Math.max(b.x0, Math.min(p.cx, b.x1)), p.cy - Math.max(b.y0, Math.min(p.cy, b.y1))) < r;
+      const clash = above.some((b, k) => above.some((o, j) => j !== k && hitsBox(b, o)) || pts.some((p, j) => j !== k && hitsCircle(b, p)));
+      idx.forEach((i, k) => {
+        const p = pts[k];
+        if (!clash) { out[i] = { cx: p.cx, cy: p.cy, r, n, lx: p.cx, ly: above[k].y1, anchor: "middle" }; return; }
+        const la = n === 2 ? (Math.cos(p.a) < 0 ? -3 * Math.PI / 4 : -Math.PI / 4) : p.a; // pairs: upper-left / upper-right
+        const cs = Math.cos(la), sn = Math.sin(la), ex = p.cx + (r + 3) * cs, ey = p.cy + (r + 3) * sn;
+        let anchor = cs > 0.3 ? "start" : cs < -0.3 ? "end" : "middle", lx = ex;
+        // Keep the label inside the plot: slide it inward rather than letting it run past the edge.
+        if (anchor === "start") lx = Math.min(ex, W - m.r - w(i));
+        else if (anchor === "end") lx = Math.max(ex, m.l + w(i));
+        const ly = sn < -0.3 ? ey : sn > 0.3 ? ey + LABEL_FS : ey + LABEL_FS / 3;
+        out[i] = { cx: p.cx, cy: p.cy, r, n, lx, ly, anchor };
+      });
+    });
+    return out;
+  };
+  const pos = layoutClusters(SITE.courses, x, y);
+  // Whole-chart pass: keep every label inside the plot and off every other label and circle. Each label
+  // keeps its preferred spot when that is free, otherwise takes the first free spot around its circle.
+  (function placeLabels() {
+    const FS = LABEL_FS, q = Math.SQRT1_2, placed = [];
+    const box = (lx, ly, an, w) => { const x0 = an === "start" ? lx : an === "end" ? lx - w : lx - w / 2; return { x0, x1: x0 + w, y0: ly - FS, y1: ly }; };
+    const inPlot = b => b.x0 >= m.l && b.x1 <= W - m.r && b.y0 >= 0;
+    const overlaps = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+    const hitsCircle = (b, c) => Math.hypot(c.cx - Math.max(b.x0, Math.min(c.cx, b.x1)), c.cy - Math.max(b.y0, Math.min(c.cy, b.y1))) < c.r;
+    SITE.courses.forEach((c, i) => {
+      if (!pos[i]) return;
+      const p = pos[i], w = labelOf(c).length * FS * 0.6, o = p.r + 3;
+      const spots = [[p.lx, p.ly, p.anchor], [p.cx, p.cy - p.r - 4, "middle"],
+        [p.cx - o * q, p.cy - o * q, "end"], [p.cx + o * q, p.cy - o * q, "start"],
+        [p.cx + o, p.cy + FS / 3, "start"], [p.cx - o, p.cy + FS / 3, "end"],
+        [p.cx - o * q, p.cy + o * q + FS, "end"], [p.cx + o * q, p.cy + o * q + FS, "start"],
+        [p.cx, p.cy + p.r + 4 + FS, "middle"]];
+      const free = ([lx, ly, an]) => { const b = box(lx, ly, an, w); return inPlot(b) && !placed.some(pb => overlaps(b, pb)) && !pos.some((oc, j) => j !== i && hitsCircle(b, oc)); };
+      const pick = spots.find(free) || spots[0];
+      [p.lx, p.ly, p.anchor] = pick;
+      placed.push(box(pick[0], pick[1], pick[2], w));
+    });
+  })();
+  const YEARS = ["Freshman", "Sophomore", "Junior", "Senior"];
+  const acStart = c => { const [se, yr] = String(c.term).toLowerCase().split(/\s+/), n = +yr; return n ? (se === "fall" ? n : n - 1) : NaN; };
+  const starts = SITE.courses.map(acStart).filter(Number.isFinite);
+  const startYear = +((String(SITE.education && SITE.education.years).match(/\d{4}/) || [])[0]) || Math.min(...starts);
+  const yearOf = c => { const k = acStart(c) - startYear; return k >= 0 && k < YEARS.length ? k : -1; };
   SITE.courses.forEach((c, i) => {
-    const r = 4 + Math.sqrt(c.learning) * 4.2;
-    s += `<g class="pt" data-i="${i}" tabindex="0" role="link" aria-label="${esc(c.code)}: Difficulty ${c.difficulty}, Enjoyment ${c.enjoyment}, Learning ${c.learning}"><circle cx="${x(c.difficulty)}" cy="${y(c.enjoyment)}" r="${r}"/><text x="${x(c.difficulty)}" y="${y(c.enjoyment) - r - 5}" text-anchor="middle">${esc(c.code)}</text></g>`;
+    if (!pos[i]) return;
+    const { cx, cy, r, n, lx, ly, anchor } = pos[i], yi = yearOf(c);
+    s += `<g class="pt${yi >= 0 ? " yr-" + yi : ""}" data-i="${i}" tabindex="0" role="link" aria-label="${esc(c.code)}: ${yi >= 0 ? YEARS[yi] + ", " : ""}Difficulty ${c.difficulty}, Enjoyment ${c.enjoyment}, Learning ${c.learning}"><circle cx="${cx}" cy="${cy}" r="${r}"/><text x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(labelOf(c))}</text></g>`;
   });
   const svg = document.getElementById("scatter");
   svg.innerHTML = s;
+  // Once a circle's pop-in finishes, drop the animation so raise() (which re-inserts the node) can't replay it.
+  // Clear it again on page switches so the pop-in replays when the Course Reviews page is shown.
+  svg.addEventListener("animationend", e => { if (e.target.tagName === "circle") e.target.classList.add("popped"); });
+  addEventListener("hashchange", () => svg.querySelectorAll("circle.popped").forEach(c => c.classList.remove("popped")));
+  const legend = document.getElementById("legend");
+  if (legend) legend.innerHTML = YEARS.map((nm, k) => SITE.courses.some(c => rated(c) && yearOf(c) === k) ? `<span class="lg yr-${k}"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5"/></svg>${nm}</span>` : "").join("");
   const card = i => list.querySelector(`[data-i="${i}"]`);
+  // Mouse hover paints a point on top by moving it to the end of the SVG, then puts it back in data-i order
+  // on leave so Tab order stays stable. A focused point is never moved (moving it would drop focus).
+  const movable = g => document.activeElement !== g;
+  const raise = g => { if (!movable(g) || g === svg.lastElementChild) return; g.querySelector("circle").classList.add("popped"); svg.appendChild(g); };
+  const restore = g => { if (!movable(g)) return; const next = [...svg.querySelectorAll(".pt")].find(o => o !== g && +o.dataset.i > +g.dataset.i) || null; if (next !== g.nextElementSibling) svg.insertBefore(g, next); };
   svg.querySelectorAll(".pt").forEach(g => {
     const i = g.dataset.i, on = () => card(i).classList.add("hl"), off = () => card(i).classList.remove("hl");
     const go = () => card(i).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-    g.addEventListener("mouseenter", on); g.addEventListener("mouseleave", off);
+    g.addEventListener("mouseenter", () => { raise(g); on(); }); g.addEventListener("mouseleave", () => { off(); restore(g); });
     g.addEventListener("focus", on); g.addEventListener("blur", off);
     g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
   });
   list.querySelectorAll(".course").forEach(el => {
     const g = svg.querySelector(`.pt[data-i="${el.dataset.i}"]`);
-    el.addEventListener("mouseenter", () => g.classList.add("hl")); el.addEventListener("mouseleave", () => g.classList.remove("hl"));
+    if (!g) return; // unrated course: no point on the chart
+    el.addEventListener("mouseenter", () => { raise(g); g.classList.add("hl"); }); el.addEventListener("mouseleave", () => { g.classList.remove("hl"); restore(g); });
   });
 })();
 

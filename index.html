@@ -6,7 +6,7 @@
 <title>Thomas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,20 +31,20 @@
 
     <section data-page="experience" hidden>
       <h2 class="ptitle">Experience</h2>
-      <p class="pnote">Most recent first.</p>
+      <p class="pnote">Cool places I've worked.</p>
       <ol class="tl" id="tl"></ol>
     </section>
 
     <section data-page="courses" hidden>
       <h2 class="ptitle">Course Reviews</h2>
-      <p class="pnote">Each course rated from 1 to 5. These are sample entries.</p>
-      <figure class="fig"><svg id="scatter" viewBox="0 0 440 320" role="img" aria-label="Scatter plot of courses by difficulty and enjoyment"></svg><figcaption>Difficulty across, Enjoyment up, circle size is Learning. Hover a point to find its course.</figcaption></figure>
+      <p class="pnote">Cool classes I've taken.</p>
+      <figure class="fig"><svg id="scatter" viewBox="0 0 440 320" role="group" aria-label="Scatter plot of courses by difficulty and enjoyment"></svg><div class="legend" id="legend"></div></figure>
       <div class="courses" id="courses"></div>
     </section>
 
     <section data-page="contact" hidden>
       <h2 class="ptitle">Contact</h2>
-      <p class="pnote">Send a note and it comes straight to my inbox.</p>
+      <p class="pnote">Connect with me.</p>
       <form class="form" id="form" novalidate>
         <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name"></div>
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
