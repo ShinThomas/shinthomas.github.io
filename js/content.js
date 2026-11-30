@@ -148,6 +148,6 @@ const SITE = {
   ],
   // Contact form delivery. Sign up at web3forms.com (free), enter your email there,
   // and paste the access key it gives you below. Your email never appears in the page.
-  form: { endpoint: "https://api.web3forms.com/submit", accessKey: "a122860a-723b-4852-a053-b6975bc3ac90" },
+  form: { endpoint: "https://api.web3forms.com/submit", accessKey: "ba948d8a-166a-4953-b8c0-d402d5b373b2" },
   links: [ { label: "GitHub", href: "https://github.com/[username]" }, { label: "LinkedIn", href: "https://linkedin.com/in/[username]" } ]
 };
