@@ -7,7 +7,8 @@ const SITE = {
   location: "", // optional; shown after the role when set
   headline: ["hi.", "i'm thomas."], // one entry per line
   summary: [
-    "I'm a data scientist who likes owning a problem from start to finish: pulling messy data together, building models that hold up outside a notebook, and getting the results in front of the people who will act on them. The work I care about most is careful, easy to rerun, and changes a real decision."
+    "I study data science and stats at BU. I strive to do meaningful and impactful work across data science, product, and engineering.",
+    "Outside of work I enjoy sports, gym, and keeping my Beli up to date."
   ],
   interests: ["[Data cleaning]", "[Experiment design]", "[Sports analytics]", "[Visualization]"],
   education: { school: "Boston University", logo: "assets/logos/bu.jpg",
