@@ -10,7 +10,6 @@ const SITE = {
     "I study data science and stats at BU. I strive to do meaningful and impactful work across data science, product, and engineering.",
     "Outside of work I enjoy sports, gym, and keeping my Beli up to date."
   ],
-  interests: ["[Data cleaning]", "[Experiment design]", "[Sports analytics]", "[Visualization]"],
   education: { school: "Boston University", logo: "assets/logos/bu.jpg",
     major: "Data Science", minor: "Statistics", years: "2023 – 2027",
     activities: ["President of BU Data Science Association", "Head of CDS Community Ambassadors",
@@ -160,5 +159,5 @@ const SITE = {
   // Contact form delivery. Sign up at web3forms.com (free), enter your email there,
   // and paste the access key it gives you below. Your email never appears in the page.
   form: { endpoint: "https://api.web3forms.com/submit", accessKey: "ba948d8a-166a-4953-b8c0-d402d5b373b2" },
-  links: [ { label: "GitHub", href: "https://github.com/[username]" }, { label: "LinkedIn", href: "https://linkedin.com/in/[username]" } ]
+  links: [ { label: "LinkedIn", href: "https://www.linkedin.com/in/shinthomas/" } ]
 };

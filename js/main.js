@@ -64,6 +64,7 @@ document.getElementById("role").innerHTML = [SITE.role, SITE.location].filter(Bo
 document.getElementById("lede").innerHTML = [].concat(SITE.headline).map(l => `<span class="line">${ph(l)}</span>`).join("");
 document.getElementById("summary").innerHTML = SITE.summary.map(p => `<p>${ph(p)}</p>`).join("");
 document.getElementById("links").innerHTML = SITE.links.map(l => extLink(l.href, l.label)).join("");
+document.getElementById("copy").textContent = `© ${SITE.name}`;
 
 if (SITE.education) { const ed = SITE.education;
   const rows = [["Major", ed.major], ["Minor", ed.minor], ["Year", ed.years]].filter(r => r[1]).map(([k, v]) => [k, ph(v)]);
