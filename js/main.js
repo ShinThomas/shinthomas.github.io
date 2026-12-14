@@ -78,7 +78,7 @@ const endKey = e => e.end === "present" ? Infinity : toNum(e.end);
 const xs = [...SITE.experience].sort((a, b) => (endKey(b) - endKey(a)) || (toNum(b.start) - toNum(a.start)));
 // A note is either a plain string or a client block: { client, start, end, items: [...] }.
 const note = n => typeof n === "string" ? `<li>${ph(n)}</li>` : `
-        <li class="client"><p class="client-h"><span class="client-name">${ph(n.client)}</span><span class="client-dates">${fmtDate(n.start)} – ${fmtDate(n.end)}</span></p>
+        <li class="client"><p class="client-h"><span class="client-name">${ph(n.client)}</span>${n.start ? `<span class="client-dates">${fmtDate(n.start)} – ${fmtDate(n.end)}</span>` : ""}</p>
           <ul>${n.items.map(i => `<li>${ph(i)}</li>`).join("")}</ul></li>`;
 document.getElementById("tl").innerHTML = xs.map(e => `
   <li class="item${e.end === "present" ? " current" : ""}">

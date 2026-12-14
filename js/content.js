@@ -19,7 +19,10 @@ const SITE = {
     { start: "2026-09", end: "present", kind: "Research", title: "Bioinformatics Software Developer", org: "Przytycki Lab", logo: "assets/logos/bucds_logo.jpeg",
       notes: ["Developing Lverage, a Python pipeline that predicts transcription factor binding motifs across species",
         "Finds orthologs with BLAST, matches DNA-binding domains with Pfam/HMMER, and infers motifs from JASPAR"] },
-    // A note can also be a client/project with its own dates and sub-bullets.
+    { start: "2026-12", end: "present", kind: "Work", title: "AI Engineer", org: "Henry M. Goldman School of Dental Medicine", logo: "assets/logos/bu-logo.jpeg",
+      notes: ["Building AI virtual dental patient system",
+        "Using LLM applications, clinical imaging, and model tuning"] },
+    // A note can also be a client/project with sub-bullets and optional dates of its own.
     { start: "2026-01", end: "present", kind: "Work", title: "Data Scientist", org: "BU Spark!", logo: "assets/logos/bu_spark_logo.jpeg",
       notes: [
         { client: "EquiTable Food Systems", start: "2026-09", end: "present",
