@@ -11,7 +11,7 @@ const SITE = {
     "Outside of work I enjoy sports, gym, and keeping my Beli up to date."
   ],
   education: { school: "Boston University", logo: "assets/logos/bu.jpg",
-    major: "Data Science", minor: "Statistics", years: "2023 – 2027",
+    major: "B.S. Data Science", minor: "Statistics", years: "2023 – 2027",
     activities: ["President of BU Data Science Association", "Head of CDS Community Ambassadors",
       "Bioinformatics Software Developer @ Przytycki Lab", "Course Assistant for DS120"] },
   // Work and other experience. Any order; shown ongoing first, then by end date, then start date. Dates are YYYY-MM or just YYYY; end can be "present".
@@ -23,9 +23,9 @@ const SITE = {
       notes: ["Building AI virtual dental patient system",
         "Using LLM applications, clinical imaging, and model tuning"] },
     // A note can also be a client/project with sub-bullets and optional dates of its own.
-    { start: "2026-01", end: "present", kind: "Work", title: "Data Scientist", org: "BU Spark!", logo: "assets/logos/bu_spark_logo.jpeg",
+    { start: "2026-01", end: "2026-12", kind: "Work", title: "Data Scientist", org: "BU Spark!", logo: "assets/logos/bu_spark_logo.jpeg",
       notes: [
-        { client: "EquiTable Food Systems", start: "2026-09", end: "present",
+        { client: "EquiTable Food Systems", start: "2026-09", end: "2026-12",
           items: ["Building interactive, map-based analytics for affordability and accessibility scores in Greater Boston"] },
         { client: "Boston Cyclists Union", start: "2026-01", end: "2026-05",
           items: ["Engineered an automated Python and SQL ETL pipeline, plus an interactive safety layer and infrastructure visualization"] }
@@ -36,7 +36,7 @@ const SITE = {
     { start: "2026-09", end: "present", kind: "Work", title: "Course Assistant", org: "Faculty of Computing & Data Sciences @ BU", logo: "assets/logos/bucds_logo.jpeg",
       notes: ["Supporting students in DS120 Foundations of Data Science I",
         "Covering foundational calculus, probability, linear algebra, and statistics"] },
-    { start: "2024-09", end: "present", kind: "Leadership", title: "President", org: "BU Data Science Association", logo: "assets/logos/bu-dsa.png",
+    { start: "2024-09", end: "2026-12", kind: "Leadership", title: "President", org: "BU Data Science Association", logo: "assets/logos/bu-dsa.png",
       notes: ["Founded and lead BU's largest data science student organization",
         "Oversee technical workshops, event planning, and administrative operations",
         "Lead several programs and projects in parallel"] },
