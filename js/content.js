@@ -12,7 +12,7 @@ const SITE = {
   ],
   education: { school: "Boston University", logo: "assets/logos/bu.jpg",
     major: "B.S. Data Science", minor: "Statistics", years: "2023 – 2027",
-    activities: ["President of BU Data Science Association", "Head of CDS Community Ambassadors",
+    activities: ["AI Engineer @ BU Clinics", "President of BU Data Science Association", "Head of CDS Community Ambassadors",
       "Bioinformatics Software Developer @ Przytycki Lab", "Course Assistant for DS120"] },
   // Work and other experience. Any order; shown ongoing first, then by end date, then start date. Dates are YYYY-MM or just YYYY; end can be "present".
   experience: [
