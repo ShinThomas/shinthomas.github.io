@@ -26,7 +26,7 @@ const SITE = {
     { start: "2026-01", end: "2026-12", kind: "Work", title: "Data Scientist", org: "BU Spark!", logo: "assets/logos/bu_spark_logo.jpeg",
       notes: [
         { client: "EquiTable Food Systems", start: "2026-09", end: "2026-12",
-          items: ["Building interactive, map-based analytics for affordability and accessibility scores in Greater Boston"] },
+          items: ["Built interactive, map-based analytics for affordability and accessibility scores in Greater Boston"] },
         { client: "Boston Cyclists Union", start: "2026-01", end: "2026-05",
           items: ["Engineered an automated Python and SQL ETL pipeline, plus an interactive safety layer and infrastructure visualization"] }
       ] },
@@ -37,9 +37,9 @@ const SITE = {
       notes: ["Supporting students in DS120 Foundations of Data Science I",
         "Covering foundational calculus, probability, linear algebra, and statistics"] },
     { start: "2024-09", end: "2026-12", kind: "Leadership", title: "President", org: "BU Data Science Association", logo: "assets/logos/bu-dsa.png",
-      notes: ["Founded and lead BU's largest data science student organization",
-        "Oversee technical workshops, event planning, and administrative operations",
-        "Lead several programs and projects in parallel"] },
+      notes: ["Founded and led BU's largest data science student organization",
+        "Oversaw technical workshops, event planning, and administrative operations",
+        "Led several programs and projects in parallel"] },
     { start: "2020-12", end: "2023-12", kind: "Internship", title: "Full Stack Engineer", org: "STEM·E", logo: "assets/logos/steme_logo.jpeg",
       notes: ["Developed the frontend UI and backend database for a mobile app",
         "Ran website, social media, and video platform analytics"] },
