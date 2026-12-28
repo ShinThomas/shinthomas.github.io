@@ -2,11 +2,13 @@
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function fmtDate(d) {
   if (d === "present") return "Present";
+  if (d === "incoming") return "Incoming";
   const [y, m] = d.split("-");
   return m ? MONTHS[+m - 1] + " " + y : y;
 }
 function toNum(d) { // fractional year, for scales
   if (d === "present") { const n = new Date(); return n.getFullYear() + n.getMonth() / 12; }
+  if (d === "incoming") return Infinity;
   const [y, m = "12"] = d.split("-"); return +y + (+m - 1) / 12;
 }
 // Logo slot: an image when a path is set, otherwise a neutral placeholder tile.
@@ -73,15 +75,15 @@ if (SITE.education) { const ed = SITE.education;
   <h2 class="edu-h">Education</h2>
   <div class="edu-head">${logo(ed.logo, ed.school, ed.school.split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join("").slice(0, 3))}<p class="edu-school">${ph(ed.school)}</p></div>
   <dl class="edu-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`; }
-// Newest first: ongoing roles on top, then by end date, ties broken by start date.
-const endKey = e => e.end === "present" ? Infinity : toNum(e.end);
+// Newest first: incoming roles on top, then ongoing roles, then by end date, ties broken by start date.
+const endKey = e => e.end === "present" || e.start === "incoming" ? Infinity : toNum(e.end);
 const xs = [...SITE.experience].sort((a, b) => (endKey(b) - endKey(a)) || (toNum(b.start) - toNum(a.start)));
 // A note is either a plain string or a client block: { client, start, end, items: [...] }.
 const note = n => typeof n === "string" ? `<li>${ph(n)}</li>` : `
         <li class="client"><p class="client-h"><span class="client-name">${ph(n.client)}</span>${n.start ? `<span class="client-dates">${fmtDate(n.start)} – ${fmtDate(n.end)}</span>` : ""}</p>
           <ul>${n.items.map(i => `<li>${ph(i)}</li>`).join("")}</ul></li>`;
 document.getElementById("tl").innerHTML = xs.map(e => `
-  <li class="item${e.end === "present" ? " current" : ""}">
+  <li class="item${e.end === "present" || e.start === "incoming" ? " current" : ""}">
     ${logo(e.logo, e.org, "logo")}
     <p class="dates"><span class="from">${fmtDate(e.start)}</span><span class="dash"> – </span><span class="to">${fmtDate(e.end)}</span></p>
     <div class="body">

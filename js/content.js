@@ -14,8 +14,10 @@ const SITE = {
     major: "B.S. Data Science", minor: "Statistics", years: "2023 – 2027",
     activities: ["AI Engineer @ BU Clinics", "President of BU Data Science Association", "Head of CDS Community Ambassadors",
       "Bioinformatics Software Developer @ Przytycki Lab", "Course Assistant for DS120"] },
-  // Work and other experience. Any order; shown ongoing first, then by end date, then start date. Dates are YYYY-MM or just YYYY; end can be "present".
+  // Work and other experience. Any order; shown ongoing first, then by end date, then start date. Dates are YYYY-MM or just YYYY; end can be "present", and start can be "incoming" for a role that hasn't begun.
   experience: [
+    { start: "incoming", end: "2027", kind: "Work", title: "Data Management Professional", org: "Bloomberg", logo: "assets/logos/bloomberg_lp_logo.jpeg",
+      notes: ["Incoming 2027 Cohort"] },
     { start: "2026-09", end: "present", kind: "Research", title: "Bioinformatics Software Developer", org: "Przytycki Lab", logo: "assets/logos/bucds_logo.jpeg",
       notes: ["Developing Lverage, a Python pipeline that predicts transcription factor binding motifs across species",
         "Finds orthologs with BLAST, matches DNA-binding domains with Pfam/HMMER, and infers motifs from JASPAR"] },
